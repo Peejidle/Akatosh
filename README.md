@@ -32,3 +32,4 @@ Press `q` to quit.
 - [ ] Lipgloss styling
 - [ ] `flag.Duration` so users can type `1m30s`
 - [ ] Notification when the timer finishes
+- [ ] HH:MM:SS display for timers an hour or longer
