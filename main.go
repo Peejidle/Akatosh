@@ -15,7 +15,7 @@ func main() {
 
 	for i := *tFlag; i > 0; i-- {
 		<-ticker.C
-		fmt.Println(i)
+		fmt.Printf("\r%3d", i)
 	}
-	fmt.Println("Done")
+	fmt.Println("\rDone")
 }
