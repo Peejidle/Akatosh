@@ -12,6 +12,6 @@ func NewModel(startSeconds int) Model {
 	}
 }
 
-func (m Model) init() tea.Cmd {
+func (m Model) Init() tea.Cmd {
 	return nil
 }
