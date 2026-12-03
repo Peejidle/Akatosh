@@ -1,3 +1,4 @@
+// Package tui implements the Akatosh countdown timer interface.
 package tui
 
 import tea "charm.land/bubbletea/v2"
