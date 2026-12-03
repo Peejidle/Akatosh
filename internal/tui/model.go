@@ -14,5 +14,5 @@ func NewModel(startSeconds int) Model {
 }
 
 func (m Model) Init() tea.Cmd {
-	return DoTick()
+	return doTick()
 }

@@ -16,7 +16,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tickMsg:
 		m.secondsLeft--
 		if m.secondsLeft > 0 {
-			return m, DoTick()
+			return m, doTick()
 		}
 		return m, tea.Quit
 	}
@@ -25,7 +25,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 type tickMsg time.Time
 
-func DoTick() tea.Cmd {
+func doTick() tea.Cmd {
 	return tea.Tick(time.Second, func(t time.Time) tea.Msg {
 		return tickMsg(t)
 	})
