@@ -3,25 +3,20 @@ package main
 import (
 	"flag"
 	"fmt"
-	"time"
+	"os"
+
+	tea "charm.land/bubbletea/v2"
+	"github.com/Peejidle/akatosh/internal/tui"
 )
 
 var tFlag = flag.Int("t", 10, "countdown length in seconds")
 
 func main() {
 	flag.Parse()
-	ticker := time.NewTicker(time.Second)
-	defer ticker.Stop()
 
-	for i := *tFlag; i > 0; i-- {
-		fmt.Printf("\r%s", formatTime(i))
-		<-ticker.C
+	p := tea.NewProgram(tui.NewModel(*tFlag))
+	if _, err := p.Run(); err != nil {
+		fmt.Fprintln(os.Stderr, "Theres been an error")
+		os.Exit(1)
 	}
-	fmt.Println("\rDone!")
-}
-
-func formatTime(total int) string {
-	minutes := total / 60
-	seconds := total % 60
-	return fmt.Sprintf("%02d:%02d", minutes, seconds)
 }
